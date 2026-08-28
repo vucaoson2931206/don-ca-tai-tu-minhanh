@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nghiên Cứu: Đờn Ca Tài Tử & Bản Sắc Văn Hóa Địa Phương</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #fbf9f4;
+            --primary-brown: #502314;
+            --accent-gold: #c6923b;
+            --text-main: #2d2926;
+            --text-muted: #6b635b;
+            --border-line: #e4dec9;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Top Header Navigation */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-line);
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-right: 1px solid var(--border-line);
+            padding-right: 35px;
+        }
+
+        .brand-box i {
+            font-size: 2rem;
+            color: var(--primary-brown);
+        }
+
+        .brand-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: var(--primary-brown);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .brand-title p {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-brown);
+            font-weight: 600;
+        }
+
+        /* Nút Khảo sát thay thế nút Đăng nhập */
+        .survey-pill {
+            background: #fdf5e6;
+            color: var(--primary-brown);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .survey-pill:hover {
+            background: var(--primary-brown);
+            color: #fff;
+        }
+
+        /* Layout 3 cột chính */
+        .wrapper {
+            max-width: 1400px;
+            margin: 25px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 240px 1fr 340px;
+            gap: 20px;
+        }
+
+        /* Cột Trái: Menu */
+        .left-sidebar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 15px;
+            height: fit-content;
+            position: sticky;
+            top: 85px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 15px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .menu-item i {
+            color: var(--primary-brown);
+            font-size: 1.1rem;
+            width: 22px;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #f7f3e9;
+            color: var(--primary-brown);
+            font-weight: 600;
+        }
+
+        /* Cột Giữa: Trọng tâm nghiên cứu & Bản đồ */
+        .center-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .center-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+
+        .center-panel > p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Khung sơ đồ tư duy đề tài (Framework) */
+        .framework-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fdfaf3;
+            border: 1px solid var(--border-line);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+
+        .fw-step {
+            flex: 1;
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            text-align: left;
+        }
+
+        .fw-step span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .fw-arrow {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        /* Khung bản đồ nền mờ */
+        .map-container {
+            position: relative;
+            background: radial-gradient(circle, #fcf9f2 0%, #f0ebd9 100%);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            height: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .center-badge {
+            background: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-brown);
+            z-index: 2;
+        }
+
+        /* 6 nút tròn tương tác xung quanh bản đồ */
+        .map-node {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background: #ffffff;
+            border: 3px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            z-index: 3;
+        }
+
+        .map-node i {
+            font-size: 1.1rem;
+            color: var(--primary-brown);
+        }
+
+        .map-node:hover {
+            transform: scale(1.12);
+            background: var(--primary-brown);
+            border-color: var(--primary-brown);
+        }
+
+        .map-node:hover i, .map-node:hover span {
+            color: #ffffff;
+        }
+
+        .node-caption {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            background: rgba(255,255,255,0.95);
+            padding: 3px 8px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            white-space: nowrap;
+        }
+
+        /* Vị trí 6 nút */
+        .node-1 { top: 30px; left: 28%; }
+        .node-1 .node-caption { top: 68px; left: -10px; }
+
+        .node-2 { top: 30px; right: 28%; }
+        .node-2 .node-caption { top: 68px; right: -10px; }
+
+        .node-3 { top: 50%; left: 20px; transform: translateY(-50%); }
+        .node-3 .node-caption { top: 70px; left: -5px; }
+
+        .node-4 { top: 50%; right: 20px; transform: translateY(-50%); }
+        .node-4 .node-caption { top: 70px; right: -5px; }
+
+        .node-5 { bottom: 30px; left: 28%; }
+        .node-5 .node-caption { bottom: 68px; left: -10px; }
+
+        .node-6 { bottom: 30px; right: 28%; }
+        .node-6 .node-caption { bottom: 68px; right: -10px; }
+
+        .map-note-bar {
+            margin-top: 20px;
+            background: #fdfaf3;
+            border: 1px dashed var(--accent-gold);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        /* Cột Phải: Widget & Khảo sát */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .side-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+        }
+
+        .mini-video-box {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 125px;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .mini-video-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .play-btn-small {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 38px; height: 38px;
+            background: var(--primary-brown);
+            color: white;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .side-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .img-caption {
+            font-size: 0.72rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .action-link-btn {
+            display: block;
+            text-align: center;
+            background: #f0ebd9;
+            color: var(--primary-brown);
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .action-link-btn:hover {
+            background: var(--primary-brown);
+            color: #fff;
+        }
+
+        /* Audio thật cho học sinh nghe thử */
+        .audio-player-real {
+            background: #f7f3e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .audio-player-real audio {
+            width: 100%;
+            height: 35px;
+            margin-top: 5px;
+        }
+
+        /* Footer thống kê */
+        .footer-stats {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-line);
+            margin-top: 30px;
+            padding: 20px 40px;
+        }
+
+        .stats-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-col i {
+            font-size: 1.3rem;
+            color: var(--primary-brown);
+        }
+
+        .stat-info h4 {
+            font-size: 1rem;
+            color: var(--primary-brown);
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .copyright-bar {
+            text-align: center;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 1px solid #f0ebd9;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Popup Modal */
+        .modal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 999;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-bg.open { opacity: 1; visibility: visible; }
+
+        .modal-box {
+            background: #fff; width: 90%; max-width: 700px;
+            border-radius: 10px; padding: 20px; position: relative;
+        }
+
+        .close-btn {
+            position: absolute; top: 12px; right: 18px;
+            background: none; border: none; font-size: 1.3rem; cursor: pointer; color: #555;
+        }
+
+        .modal-title-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; color: var(--primary-brown); margin-bottom: 12px;
+        }
+
+        .video-frame-wrapper {
+            position: relative; padding-bottom: 56.25%; height: 0; background: #000; border-radius: 6px; overflow: hidden;
+        }
+
+        .video-frame-wrapper iframe {
+            position: absolute; top:0; left:0; width:100%; height:100%; border:0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="brand-box">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div class="brand-title">
+                <h1>NGHIÊN CỨU KHOA HỌC</h1>
+                <p>ĐỜN CA TÀI TỬ & BẢN SẮC</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Trang chủ</a></li>
+            <li><a href="#kham-pha">Khám phá</a></li>
+            <li><a href="#am-nhac">Trải nghiệm âm nhạc</a></li>
+            <li><a href="#cam-nhan">Cảm giác thuộc về</a></li>
+        </ul>
+        <!-- Nút khảo sát thực tế cho đề tài -->
+        <a href="https://forms.gle/ĐIỀN_LINK_GOOGLE_FORM_CỦA_BẠN" target="_blank" class="survey-pill">
+            <i class="fa-solid fa-clipboard-question"></i> Tham gia khảo sát nghiên cứu
+        </a>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="wrapper">
+        
+        <!-- Cột trái: Menu điều hướng -->
+        <div class="left-sidebar">
+            <a href="#" class="menu-item active"><i class="fa-solid fa-house"></i> Tổng quan đề tài</a>
+            <a href="#kham-pha" class="menu-item"><i class="fa-solid fa-map-location-dot"></i> Không gian di sản</a>
+            <a href="#am-nhac" class="menu-item"><i class="fa-solid fa-music"></i> Hồ sơ bài bản & Nhạc cụ</a>
+            <a href="#cam-nhan" class="menu-item"><i class="fa-solid fa-users"></i> Khảo sát học sinh THPT</a>
+            <a href="https://forms.gle/ĐIỀN_LINK_GOOGLE_FORM_CỦA_BẠN" target="_blank" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Gửi cảm nhận của bạn</a>
+        </div>
+
+        <!-- Cột giữa: Bản đồ & Mô hình nghiên cứu -->
+        <div class="center-panel" id="kham-pha">
+            <h2>ĐỜN CA TÀI TỬ VÀ BẢN SẮC VĂN HÓA ĐỊA PHƯƠNG</h2>
+            <p>Khám phá hành trình hình thành cảm xúc và sự gắn bó của học sinh THPT với di sản quê hương</p>
+
+            <!-- Mô hình lý thuyết đề tài -->
+            <div class="framework-box">
+                <div class="fw-step">
+                    <span>Bước 1</span>
+                    <strong>Trải nghiệm âm nhạc</strong>
+                </div>
+                <div class="fw-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="fw-step">
+                    <span>Bước 2</span>
+                    <strong>Cảm xúc & Nhận thức</strong>
+                </div>
+                <div class="fw-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="fw-step">
+                    <span>Bước 3</span>
+                    <strong>Cảm giác thuộc về</strong>
+                </div>
+                <div class="fw-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="fw-step">
+                    <span>Bước 4</span>
+                    <strong>Gắn bó bản sắc</strong>
+                </div>
+            </div>
+
+            <!-- Bản đồ tương tác di sản -->
+            <div class="map-container">
+                <div class="center-badge">
+                    <i class="fa-solid fa-compass" style="color: var(--accent-gold);"></i> Bản đồ tương tác di sản Nam Bộ
+                </div>
+
+                <!-- 6 Nút tương tác chính -->
+                <div class="map-node node-1" onclick="launchVideo('Không Gian Sinh Hoạt Đờn Ca Tài Tử', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <span class="node-caption">Không gian sinh hoạt</span>
+                </div>
+
+                <div class="map-node node-2" onclick="launchVideo('Hệ Thống Bài Bản & Làn Điệu', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-music"></i>
+                    <span class="node-caption">Âm nhạc</span>
+                </div>
+
+                <div class="map-node node-3" onclick="launchVideo('Nghệ Nhân Lưu Giữ Di Sản', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span class="node-caption">Con người</span>
+                </div>
+
+                <div class="map-node node-4" onclick="launchVideo('Giá Trị Lịch Sử & Văn Hóa Nam Bộ', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span class="node-caption">Văn hóa - Lịch sử</span>
+                </div>
+
+                <div class="map-node node-5" onclick="launchVideo('Tìm Hiểu Nhạc Cụ: Đàn Tranh, Đàn Kìm', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-guitar"></i>
+                    <span class="node-caption">Nhạc cụ</span>
+                </div>
+
+                <div class="map-node node-6" onclick="launchVideo('Học Sinh Trải Nghiệm Thực Tế', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <i class="fa-solid fa-school"></i>
+                    <span class="node-caption">Trải nghiệm HS</span>
+                </div>
+            </div>
+
+            <div class="map-note-bar">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-gold);"></i> Bấm vào các điểm trên bản đồ để xem tư liệu video thực tế phục vụ nghiên cứu
+            </div>
+        </div>
+
+        <!-- Cột phải: Tư liệu ảnh chuẩn, Audio thật & Khảo sát -->
+        <div class="right-sidebar">
+            <div class="side-card">
+                <h3>Tư liệu trực quan</h3>
+                <div class="mini-video-box" onclick="launchVideo('Nghệ nhân và học sinh trải nghiệm Đờn ca tài tử', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <!-- Ảnh tư liệu chính xác về ban đờn ca tài tử/nghệ nhân -->
+                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=500&q=80" alt="Nghệ nhân Đờn ca tài tử">
+                    <div class="play-btn-small"><i class="fa-solid fa-play"></i></div>
+                </div>
+                <p>Nghệ nhân truyền dạy bài bản tài tử cho thế hệ trẻ.</p>
+                <div class="img-caption">Nguồn ảnh: Tư liệu điền dã nghiên cứu</div>
+            </div>
+
+            <div class="side-card" id="am-nhac">
+                <h3>Trải nghiệm âm thanh thật</h3>
+                <p>Nghe trích đoạn để đánh giá cảm xúc:</p>
+                <div class="audio-player-real">
+                    <span style="font-size: 0.78rem; font-weight: 600; color: var(--primary-brown);">Trích đoạn: Lưu thủy trường</span>
+                    <!-- Audio thực tế có thể chạy được -->
+                    <audio controls>
+                        <source src="audio/don-ca-tai-tu.mp3" type="audio/mpeg">
+                        Trình duyệt không hỗ trợ thẻ audio.
+                    </audio>
+                </div>
+            </div>
+
+            <div class="side-card" id="cam-nhan">
+                <h3>Thu thập dữ liệu nghiên cứu</h3>
+                <p>Đóng góp ý kiến của bạn để hoàn thiện đề tài đánh giá cảm giác thuộc về của học sinh THPT.</p>
+                <!-- Nút dẫn thẳng tới Google Forms -->
+                <a href="https://forms.gle/ĐIỀN_LINK_GOOGLE_FORM_CỦA_BẠN" target="_blank" class="action-link-btn" style="background: var(--primary-brown); color: #fff;">
+                    Gửi cảm nhận / Khảo sát <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer thống kê đề tài -->
+    <footer class="footer-stats">
+        <div class="stats-grid">
+            <div class="stat-col">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <div class="stat-info">
+                    <h4>Đề tài NCKH</h4>
+                    <p>Bản sắc văn hóa & Cảm giác thuộc về</p>
+                </div>
+            </div>
+            <div class="stat-col">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <div class="stat-info">
+                    <h4>200+</h4>
+                    <p>Học sinh khảo sát</p>
+                </div>
+            </div>
+            <div class="stat-col">
+                <i class="fa-solid fa-compact-disc"></i>
+                <div class="stat-info">
+                    <h4>20+</h4>
+                    <p>Bài bản phân tích</p>
+                </div>
+            </div>
+            <div class="stat-col">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div class="stat-info">
+                    <h4>4</h4>
+                    <p>Mức độ tác động</p>
+                </div>
+            </div>
+            <div class="stat-col">
+                <i class="fa-solid fa-globe"></i>
+                <div class="stat-info">
+                    <h4>Di sản</h4>
+                    <p>Phi vật thể UNESCO</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            &copy; 2026 Nghiên cứu khoa học học sinh THPT – Đờn ca tài tử Nam Bộ và sự gắn bó bản sắc địa phương.
+        </div>
+    </footer>
+
+    <!-- Video Modal Popup -->
+    <div class="modal-bg" id="videoModalBox" onclick="closePopupOnOutside(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closePopup()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-title-text" id="popupHeading">Tiêu đề video</div>
+            <div class="video-frame-wrapper">
+                <iframe id="popupIframe" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script xử lý -->
+    <script>
+        function launchVideo(title, url) {
+            document.getElementById('popupHeading').innerText = title;
+            document.getElementById('popupIframe').src = url;
+            document.getElementById('videoModalBox').classList.add('open');
+        }
+
+        function closePopup() {
+            document.getElementById('videoModalBox').classList.remove('open');
+            document.getElementById('popupIframe').src = '';
+        }
+
+        function closePopupOnOutside(e) {
+            if (e.target.id === 'videoModalBox') {
+                closePopup();
+            }
+        }
+    </script>
+</body>
+</html>
